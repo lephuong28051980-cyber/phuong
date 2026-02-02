@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mê Cung Hóa Học</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="start-screen" class="screen">
+            <div class="player-character">🚀</div>
+            <h1>MÊ CUNG HÓA HỌC</h1>
+            <div class="input-group">
+                <input type="text" id="student-name" placeholder="Tên học sinh...">
+                <input type="text" id="student-class" placeholder="Lớp...">
+            </div>
+            <button class="btn-main" onclick="startGame()">BẮT ĐẦU</button>
+        </div>
+        <div id="quiz-screen" class="screen hidden">
+            <div id="stats-bar">
+                <span>👤 <span id="display-info"></span></span>
+                <span>⏱️ <span id="timer">0</span>s</span>
+            </div>
+            <div class="stage-badge" id="stage-info">CHẶNG 1</div>
+            <div class="question-container">
+                <div class="image-box"><img id="topic-img" src="https://img.freepik.com/free-vector/chemistry-element-collection_23-2148163451.jpg"></div>
+                <p id="question-text">Đang tải...</p>
+            </div>
+            <div id="options-grid">
+                <button class="option-btn" onclick="checkAnswer(0)"></button>
+                <button class="option-btn" onclick="checkAnswer(1)"></button>
+                <button class="option-btn" onclick="checkAnswer(2)"></button>
+                <button class="option-btn" onclick="checkAnswer(3)"></button>
+            </div>
+        </div>
+        <div id="end-screen" class="screen hidden">
+            <div class="victory-icon">✨</div>
+            <h2 id="end-title">TUYỆT VỜI!</h2>
+            <p id="end-msg"></p>
+            <button class="btn-main" onclick="nextStage()" id="next-stage-btn">TIẾP TỤC</button>
+        </div>
+    </div>
+    <audio id="snd-correct" src="correct.mp3"></audio>
+<audio id="snd-wrong" src="wrong.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
